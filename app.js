@@ -78,3 +78,19 @@ if (chatForm && chatInput && chatMessages) {
         window.setTimeout(() => addChatMessage(getTherapyResponse(text), "bot"), 350);
     });
 }
+
+const copyPixButton = document.getElementById("copyPix");
+const pixKey = document.getElementById("pixKey");
+const copyStatus = document.getElementById("copyStatus");
+
+if (copyPixButton && pixKey) {
+    copyPixButton.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(pixKey.textContent.trim());
+            if (copyStatus) copyStatus.textContent = "Chave Pix copiada.";
+            copyPixButton.textContent = "Copiada";
+        } catch (error) {
+            if (copyStatus) copyStatus.textContent = "Selecione a chave para copiar.";
+        }
+    });
+}
